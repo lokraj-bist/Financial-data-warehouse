@@ -1,4 +1,3 @@
-
 # Nepal Financial Data Warehouse
 
 ## Project Overview
@@ -20,4 +19,9 @@ An SSIS-based ETL project that integrates financial transaction data from SQL Se
 SQL Server database: financial_data_warehouse
 
 ## Project Status
-In Progress
+Ongoing
+
+
+
+                                                            ⚠️ Disclaimer
+This is an independent educational project and is not affiliated with or endorsed by any Nepalese bank, financial institution or government institution.
