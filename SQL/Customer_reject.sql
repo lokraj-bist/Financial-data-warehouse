@@ -12,3 +12,4 @@ create table Nocustomer_txn(
 ALTER TABLE Nocustomer_txn
 ADD ErrorCode INT,
     ErrorColumn INT;
+
