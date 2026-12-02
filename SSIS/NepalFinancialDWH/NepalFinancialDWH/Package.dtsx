@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{52959053-E777-4E2D-8E4F-7FC2584FA327}">
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{11B8228C-EA86-42E1-9580-6599D1112A7F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -114,11 +114,11 @@
           version="1">
           <components>
             <component
-              refId="Package\DFT_Financial_data\Lookup"
+              refId="Package\DFT_Financial_data\LKP_customer_details"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lookup"
+              name="LKP_customer_details"
               usesDispositions="true"
               version="6">
               <properties>
@@ -182,7 +182,7 @@ where [refTable].[customer_id] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\DFT_Financial_data\Lookup.Connections[OleDbConnection]"
+                  refId="Package\DFT_Financial_data\LKP_customer_details.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[localhost\mssqlserver01.Financial_source]"
                   connectionManagerRefId="Package.ConnectionManagers[localhost\mssqlserver01.Financial_source]"
                   description="Connection manager used to access lookup data."
@@ -190,11 +190,11 @@ where [refTable].[customer_id] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\DFT_Financial_data\Lookup.Inputs[Lookup Input]"
+                  refId="Package\DFT_Financial_data\LKP_customer_details.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\DFT_Financial_data\Lookup.Inputs[Lookup Input].Columns[customer_id]"
+                      refId="Package\DFT_Financial_data\LKP_customer_details.Inputs[Lookup Input].Columns[customer_id]"
                       cachedDataType="i4"
                       cachedName="customer_id"
                       lineageId="Package\DFT_Financial_data\Source_financial_transactions.Outputs[OLE DB Source Output].Columns[customer_id]">
@@ -215,20 +215,20 @@ where [refTable].[customer_id] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output]"
+                  refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   errorRowDisposition="RedirectRow"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\DFT_Financial_data\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\DFT_Financial_data\LKP_customer_details.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output].Columns[customer_name]"
+                      refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output].Columns[customer_name]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Copy Column"
                       length="100"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output].Columns[customer_name]"
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output].Columns[customer_name]"
                       name="customer_name"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -239,12 +239,12 @@ where [refTable].[customer_id] = ?</property>
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output].Columns[phone]"
+                      refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output].Columns[phone]"
                       codePage="1252"
                       dataType="str"
                       errorOrTruncationOperation="Copy Column"
                       length="20"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output].Columns[phone]"
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output].Columns[phone]"
                       name="phone"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -258,30 +258,222 @@ where [refTable].[customer_id] = ?</property>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup No Match Output]"
+                  refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\DFT_Financial_data\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\DFT_Financial_data\LKP_customer_details.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output]"
+                  refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\DFT_Financial_data\Lookup.Inputs[Lookup Input]">
+                  synchronousInputId="Package\DFT_Financial_data\LKP_customer_details.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Financial_data\LKP_merhcant_details"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP_merhcant_details"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[staging_merchants]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[staging_merchants]) [refTable]
+where [refTable].[merchant_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="merchant_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="merchant_name" dataType="DT_STR" length="150" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="category" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="city" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Financial_data\Source_financial_transactions.Outputs[OLE DB Source Output].Columns[merchant_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Financial_data\LKP_merhcant_details.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\mssqlserver01.financial_data_warehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\mssqlserver01.financial_data_warehouse]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Financial_data\LKP_merhcant_details.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Financial_data\LKP_merhcant_details.Inputs[Lookup Input].Columns[merchant_id]"
+                      cachedDataType="i4"
+                      cachedName="merchant_id"
+                      lineageId="Package\DFT_Financial_data\Source_financial_transactions.Outputs[OLE DB Source Output].Columns[merchant_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">merchant_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="RedirectRow"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Financial_data\LKP_merhcant_details.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[merchant_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="150"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[merchant_name]"
+                      name="merchant_name"
+                      truncationRowDisposition="RedirectRow">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">merchant_name</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[category]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[category]"
+                      name="category"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">category</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">city</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Financial_data\LKP_merhcant_details.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Financial_data\LKP_merhcant_details.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -392,7 +584,7 @@ where [refTable].[customer_id] = ?</property>
                       cachedLength="100"
                       cachedName="customer_name"
                       externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_name]"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output].Columns[customer_name]" />
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output].Columns[customer_name]" />
                     <inputColumn
                       refId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[amount]"
                       cachedDataType="numeric"
@@ -409,6 +601,30 @@ where [refTable].[customer_id] = ?</property>
                       cachedName="currency"
                       externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[original_currency]"
                       lineageId="Package\DFT_Financial_data\Source_financial_transactions.Outputs[OLE DB Source Output].Columns[currency]" />
+                    <inputColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[merchant_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="150"
+                      cachedName="merchant_name"
+                      externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merchant_name]"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[merchant_name]" />
+                    <inputColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[category]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="category"
+                      externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merchant_category]"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[category]" />
+                    <inputColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[city]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="city"
+                      externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merchant_city]"
+                      lineageId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output].Columns[city]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -446,7 +662,7 @@ where [refTable].[customer_id] = ?</property>
                       refId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merchant_city]"
                       codePage="1252"
                       dataType="str"
-                      length="50"
+                      length="100"
                       name="merchant_city" />
                     <externalMetadataColumn
                       refId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[transaction_date]"
@@ -585,13 +801,13 @@ where [refTable].[customer_id] = ?</property>
                       cachedDataType="i4"
                       cachedName="ErrorCode"
                       externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]" />
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output].Columns[ErrorCode]" />
                     <inputColumn
                       refId="Package\DFT_Financial_data\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[ErrorColumn]"
                       cachedDataType="i4"
                       cachedName="ErrorColumn"
                       externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
-                      lineageId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]" />
+                      lineageId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output].Columns[ErrorColumn]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -640,6 +856,125 @@ where [refTable].[customer_id] = ?</property>
                       refId="Package\DFT_Financial_data\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\DFT_Financial_data\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Financial_data\OLE DB Destination 2"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination 2"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Non_merhcnat_txn]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Financial_data\OLE DB Destination 2.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost\mssqlserver01.financial_data_warehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost\mssqlserver01.financial_data_warehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input].Columns[merchant_id]"
+                      cachedDataType="i4"
+                      cachedName="merchant_id"
+                      externalMetadataColumnId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input].ExternalColumns[merchant_id]"
+                      lineageId="Package\DFT_Financial_data\Source_financial_transactions.Outputs[OLE DB Source Output].Columns[merchant_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input].ExternalColumns[merchant_id]"
+                      dataType="i4"
+                      name="merchant_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input].ExternalColumns[merchant_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="merchant_name" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Financial_data\OLE DB Destination 2.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination 2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Financial_data\OLE DB Destination 2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Financial_data\OLE DB Destination 2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Financial_data\OLE DB Destination 2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1039,15 +1374,25 @@ where [refTable].[customer_id] = ?</property>
               refId="Package\DFT_Financial_data.Paths[Lookup Error Output]"
               endId="Package\DFT_Financial_data\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
               name="Lookup Error Output"
-              startId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Error Output]" />
+              startId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Error Output]" />
+            <path
+              refId="Package\DFT_Financial_data.Paths[Lookup Error Output1]"
+              endId="Package\DFT_Financial_data\OLE DB Destination 2.Inputs[OLE DB Destination Input]"
+              name="Lookup Error Output"
+              startId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Error Output]" />
             <path
               refId="Package\DFT_Financial_data.Paths[Lookup Match Output]"
+              endId="Package\DFT_Financial_data\LKP_merhcant_details.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Financial_data\LKP_customer_details.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Financial_data.Paths[Lookup Match Output1]"
               endId="Package\DFT_Financial_data\OLE DB Destination.Inputs[OLE DB Destination Input]"
               name="Lookup Match Output"
-              startId="Package\DFT_Financial_data\Lookup.Outputs[Lookup Match Output]" />
+              startId="Package\DFT_Financial_data\LKP_merhcant_details.Outputs[Lookup Match Output]" />
             <path
               refId="Package\DFT_Financial_data.Paths[OLE DB Source Output]"
-              endId="Package\DFT_Financial_data\Lookup.Inputs[Lookup Input]"
+              endId="Package\DFT_Financial_data\LKP_customer_details.Inputs[Lookup Input]"
               name="OLE DB Source Output"
               startId="Package\DFT_Financial_data\Source_financial_transactions.Outputs[OLE DB Source Output]" />
           </paths>
@@ -1459,6 +1804,10 @@ where [refTable].[customer_id] = ?</property>
           Id="Package\DFT_Financial_data"
           TopLeft="115.833327004479,181.133332073755" />
         <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\DFT_load_merchants"
+          TopLeft="389.166645403538,74.5333328150378" />
+        <NodeLayout
           Size="164.8,41.6"
           Id="Package\Truncate destination"
           TopLeft="120.833326731292,56.3333329415984" />
@@ -1484,10 +1833,6 @@ where [refTable].[customer_id] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="178.4,41.6"
-          Id="Package\DFT_load_merchants"
-          TopLeft="389.166645403538,74.5333328150378" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -1495,26 +1840,26 @@ where [refTable].[customer_id] = ?</property>
     design-time-name="Package\DFT_Financial_data">
     <LayoutInfo>
       <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="180,41.6"
           Id="Package\DFT_Financial_data\OLE DB Destination 1"
-          TopLeft="503.333305832414,180.866665575835" />
+          TopLeft="640.333303790955,176.86666563544" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT_Financial_data\OLE DB Destination"
+          TopLeft="259.166653102472,383.999996654192" />
         <NodeLayout
           Size="217.6,41.6"
           Id="Package\DFT_Financial_data\Source_financial_transactions"
           TopLeft="195.833322633472,58.0666662628783" />
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\DFT_Financial_data\OLE DB Destination"
-          TopLeft="244.166653325989,298.999997920791" />
-        <NodeLayout
           Size="194.4,41.6"
           Id="Package\DFT_Financial_data\source_customer_details"
           TopLeft="482.499973637364,49.3999996564786" />
         <NodeLayout
-          Size="112.8,41.6"
-          Id="Package\DFT_Financial_data\Lookup"
+          Size="182.4,41.6"
+          Id="Package\DFT_Financial_data\LKP_customer_details"
           TopLeft="262.499985657633,178.533332091835" />
         <EdgeLayout
           Id="Package\DFT_Financial_data.Paths[OLE DB Source Output]"
@@ -1522,26 +1867,26 @@ where [refTable].[customer_id] = ?</property>
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="14.2666630241609,78.8666658289566"
+              EndConnector="49.066663024161,78.8666658289567"
               Start="0,0"
-              End="14.2666630241609,71.3666658289566">
+              End="49.066663024161,71.3666658289567">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.4333329144783" />
+                    End="0,35.4333329144784" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,35.4333329144783"
-                    Point2="0,39.4333329144783"
-                    Point3="4,39.4333329144783" />
+                    Point1="0,35.4333329144784"
+                    Point2="0,39.4333329144784"
+                    Point3="4,39.4333329144784" />
                   <mssgle:LineSegment
-                    End="10.2666630241609,39.4333329144783" />
+                    End="45.066663024161,39.4333329144784" />
                   <mssgle:CubicBezierSegment
-                    Point1="10.2666630241609,39.4333329144783"
-                    Point2="14.2666630241609,39.4333329144783"
-                    Point3="14.2666630241609,43.4333329144783" />
+                    Point1="45.066663024161,39.4333329144784"
+                    Point2="49.066663024161,39.4333329144784"
+                    Point3="49.066663024161,43.4333329144784" />
                   <mssgle:LineSegment
-                    End="14.2666630241609,71.3666658289566" />
+                    End="49.066663024161,71.3666658289567" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1551,62 +1896,118 @@ where [refTable].[customer_id] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\DFT_Financial_data.Paths[Lookup Match Output]"
-          TopLeft="318.899985657633,220.133332091835">
+          Id="Package\DFT_Financial_data.Paths[Lookup Error Output]"
+          TopLeft="444.899985657633,198.499998863637">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="10.8666676683558,78.8666658289564"
+              EndConnector="195.433318133322,0"
               Start="0,0"
-              End="10.8666676683558,71.3666658289564">
+              End="187.933318133322,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,35.4333329144782" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,35.4333329144782"
-                    Point2="0,39.4333329144782"
-                    Point3="4,39.4333329144782" />
-                  <mssgle:LineSegment
-                    End="6.86666766835577,39.4333329144782" />
-                  <mssgle:CubicBezierSegment
-                    Point1="6.86666766835577,39.4333329144782"
-                    Point2="10.8666676683558,39.4333329144782"
-                    Point3="10.8666676683558,43.4333329144782" />
-                  <mssgle:LineSegment
-                    End="10.8666676683558,71.3666658289564" />
+                    End="187.933318133322,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-42.7580528845721,44.4333329144782,96.3827734375,11.609375"
+              BoundingBox="48.1002723479109,5,91.7327734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\DFT_Financial_data\LKP_merhcant_details"
+          TopLeft="266.99999602139,270.999995961785" />
+        <EdgeLayout
+          Id="Package\DFT_Financial_data.Paths[Lookup Match Output]"
+          TopLeft="356.149990839511,220.133332091835">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.8666638699504"
+              Start="0,0"
+              End="0,43.3666638699504">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.3666638699504" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,15.8786444349752,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\DFT_Financial_data.Paths[Lookup Error Output]"
-          TopLeft="375.299985657633,200.499998833835">
+          Id="Package\DFT_Financial_data.Paths[Lookup Match Output1]"
+          TopLeft="358.59999602139,312.599995961785">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="128.033320174781,0"
+              EndConnector="-13.8333429189183,71.4000006924069"
               Start="0,0"
-              End="120.533320174781,0">
+              End="-13.8333429189183,63.9000006924069">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="120.533320174781,0" />
+                    End="0,31.7000003462034" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.7000003462034"
+                    Point2="0,35.7000003462034"
+                    Point3="-4,35.7000003462034" />
+                  <mssgle:LineSegment
+                    End="-9.83334291891833,35.7000003462034" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-9.83334291891833,35.7000003462034"
+                    Point2="-13.8333429189183,35.7000003462034"
+                    Point3="-13.8333429189183,39.7000003462034" />
+                  <mssgle:LineSegment
+                    End="-13.8333429189183,63.9000006924069" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="14.4002733686405,5,91.7327734375,11.609375"
+              BoundingBox="-55.1080581782092,40.7000003462034,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\DFT_Financial_data\OLE DB Destination 2"
+          TopLeft="624.999990686774,276.59999602139" />
+        <EdgeLayout
+          Id="Package\DFT_Financial_data.Paths[Lookup Error Output1]"
+          TopLeft="450.19999602139,294.599995991588">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="174.799994665385,0"
+              Start="0,0"
+              End="167.299994665385,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="167.299994665385,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="37.7836106139423,5,91.7327734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -1653,12 +2054,12 @@ where [refTable].[customer_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT_Financial_data\Lookup">
+    design-time-name="Package\DFT_Financial_data\LKP_customer_details">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:string">false</Value>
+          type="q2:boolean">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -1694,13 +2095,13 @@ where [refTable].[customer_id] = ?</property>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\DFT_load_merchants\Flat File Source"
-          TopLeft="256.666652643019,71.066666172478" />
-        <NodeLayout
           Size="171.2,41.6"
           Id="Package\DFT_load_merchants\OLE DB Destination"
           TopLeft="267.499985384445,227.066665087673" />
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\DFT_load_merchants\Flat File Source"
+          TopLeft="256.666652643019,71.066666172478" />
         <EdgeLayout
           Id="Package\DFT_load_merchants.Paths[Flat File Source Output]"
           TopLeft="332.266652643019,112.666666172478">
@@ -1740,6 +2141,42 @@ where [refTable].[customer_id] = ?</property>
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\DFT_load_merchants\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Financial_data\LKP_merhcant_details">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[staging_merchants]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Financial_data\OLE DB Destination 2">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
